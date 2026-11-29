@@ -1,0 +1,72 @@
+{
+  "name": "shellsafe",
+  "version": "0.0.1",
+  "description": "A lightweight, zero-dependency check for shell commands before an AI agent runs them: allow, ask or block, with a reason.",
+  "keywords": [
+    "shell",
+    "bash",
+    "command",
+    "security",
+    "safety",
+    "guardrails",
+    "ai",
+    "agent",
+    "llm",
+    "mcp",
+    "claude-code",
+    "hooks",
+    "rm-rf",
+    "prompt-injection",
+    "sandbox"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "homepage": "https://github.com/ckgiri/shellsafe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/shellsafe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/shellsafe/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "shellsafe": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
